@@ -1,0 +1,20 @@
+services:
+  forward:
+    build: .
+    container_name: tcp-forwarder
+    # Replace with your actual remote target and optional ACL/config
+    command: ["-r", "192.168.1.1:443", "-l", "[::]:8443"]
+    # Example with allow-list:
+    # command: ["-r", "192.168.1.1:443", "-a", "10.0.0.0/8,172.16.0.0/12"]
+    # Example with config file (mount it first):
+    # command: ["-c", "/etc/forward/forward.toml"]
+    ports:
+      - "0.0.0.0:8443:8443/tcp"
+      - "[::]:8443:8443/tcp"
+    restart: unless-stopped
+    # Optional: drop capabilities for security
+    cap_drop:
+      - ALL
+    # If you need to bind to a privileged port inside the container, add:
+    # cap_add:
+    #   - NET_BIND_SERVICE

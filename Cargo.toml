@@ -1,0 +1,17 @@
+[package]
+name = "forward"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "io-util", "time"] }
+socket2 = { version = "0.5", features = ["all"] }
+log = "0.4"
+env_logger = "0.11"
+clap = { version = "4", features = ["derive"] }
+serde = { version = "1", features = ["derive"] }
+toml = "0.8"
+ipnet = "2"
+
+[dev-dependencies]
+tokio-test = "0.4"

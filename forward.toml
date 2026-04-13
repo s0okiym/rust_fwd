@@ -1,0 +1,7 @@
+# Example configuration file for forward
+# Use with: forward --config forward.toml
+
+local = "[::]:8443"
+remote = "127.0.0.1:443"
+allow_list = ["10.0.0.0/8", "192.168.1.0/24", "127.0.0.1"]
+deny_list = ["10.0.0.1", "192.168.1.100"]
